@@ -1,7 +1,35 @@
 from flask import Blueprint, request, jsonify
 from services.services import ingresos, salida, transferencia, obtener_stock
+from models.tablas import Bodega, Producto, Ubicacion
 
 movimientos_bp = Blueprint('movimientos', __name__)
+
+
+@movimientos_bp.route('/bodegas', methods=['GET'])
+def listar_bodegas():
+    bodegas = Bodega.query.all()
+    return jsonify([{'id_bodega': b.id_bodega, 'nombre': b.nombre, 'tipo': b.tipo} for b in bodegas]), 200
+
+
+@movimientos_bp.route('/productos', methods=['GET'])
+def listar_productos():
+    productos = Producto.query.all()
+    return jsonify([{'id_producto': p.id_producto, 'nombre': p.nombre, 'sku': p.sku} for p in productos]), 200
+
+
+@movimientos_bp.route('/ubicaciones', methods=['GET'])
+def listar_ubicaciones():
+    id_bodega = request.args.get('id_bodega')
+    query = Ubicacion.query
+    if id_bodega:
+        query = query.filter_by(id_bodega=int(id_bodega))
+    ubicaciones = query.all()
+    return jsonify([{
+        'id_ubicacion': u.id_ubicacion,
+        'codigo': u.codigo,
+        'descripcion': u.descripcion,
+        'id_bodega': u.id_bodega
+    } for u in ubicaciones]), 200
 
 
 

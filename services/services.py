@@ -202,11 +202,11 @@ def obtener_stock(id_producto=None, id_ubicacion=None):
     for stock, producto, ubicacion, bodega in resultado:
         stock_info.append({
             'id_producto': producto.id_producto,
-            'nombre_producto': producto.nombre,
+            'producto': producto.nombre,
             'id_ubicacion': ubicacion.id_ubicacion,
-            'nombre_ubicacion': ubicacion.codigo,
+            'ubicacion': ubicacion.codigo,
             'id_bodega': bodega.id_bodega,
-            'nombre_bodega': bodega.nombre,
+            'bodega': bodega.nombre,
             'cantidad': stock.cantidad
         })
     return stock_info
