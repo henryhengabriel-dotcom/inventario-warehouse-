@@ -1,8 +1,9 @@
-from flask import Flask
+from flask import Flask, redirect
 from utils.db import db
 from config.config import Config
 from routes.movimientos import movimientos_bp
 from flask_cors import CORS
+
 
 app = Flask(__name__)
 
@@ -11,17 +12,11 @@ CORS(app)
 
 app.config.from_object(Config)
 app.register_blueprint(movimientos_bp, url_prefix='/movimientos')
-
-
+db.init_app(app)      
 @app.route('/')
-def hello():
-    return 'Hello, World!'
+def index():
+    return redirect('/movimientos/bodegas')
 
-@app.route('/test')
-def test():
-    return 'Test successful!'
-
-db.init_app(app)
 
 with app.app_context():
     from models import tablas
@@ -31,5 +26,5 @@ with app.app_context():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='0.0.0.0', debug=True)
 
